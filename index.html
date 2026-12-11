@@ -58,6 +58,7 @@ p{margin:0 0 22px}
 video{width:100%;border-radius:14px;display:block;background:#000;margin:0 0 24px;max-height:70vh}
 .verein{display:flex;align-items:center;gap:14px;margin:0 0 20px}
 .verein img{width:58px;height:auto;flex:none}
+.maskottchen{display:block;height:180px;width:auto;margin:4px auto -10px;position:relative;z-index:1}
 .kontakt{display:flex;gap:14px;align-items:center}
 .kontakt .foto{width:72px;height:72px}
 .kontakt strong{display:block;font-size:18px}
@@ -355,6 +356,8 @@ function seite3(d) {
       el("p", { class: "klein", text: GARANTIE_BEDINGUNGEN })));
   }
   if (d.t === "verein") {
+    // Vereinsmaskottchen steht auf der Vorteils-Karte (Chris, 11.12.2026)
+    teile.push(el("img", { class: "maskottchen", src: "bilder/maskottchen.webp", alt: "Maskottchen des SV 09 Flörsheim", width: "111", height: "180" }));
     teile.push(el("div", { class: "karte" }, el("h2", { text: "Ihr blauer Vereinsvorteil\u00a0💙" }),
       el("ul", { class: "vorteile" },
         // nur diese zwei Punkte (Chris, 11.12.2026)
