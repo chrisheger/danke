@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chris Heger · Deutsches Maklerforum</title>
+<meta property="og:title" content="Ein kurzer Gruß von Chris Heger">
+<meta property="og:description" content="Ein persönlicher Gruß vom Deutschen Maklerforum.">
+<meta property="og:image" content="https://chrisheger.github.io/danke/bilder/chris.jpg">
+<meta name="theme-color" content="#a2c617">
+<style>
+:root{--gruen:#a2c617;--gruen-dunkel:#5a7310;--grau:#3d4236;--grau-text:#5b6152;--hell:#f3f6ee;--karte:#fff;--rand:#e1e6d6}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--hell);color:var(--grau);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+body::before{content:"";display:block;height:6px;background:var(--gruen)}
+.seite{max-width:480px;margin:0 auto;padding:24px 22px 40px}
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{display:block;font-size:15px;line-height:1.05;letter-spacing:.02em;color:#4a4a4a;font-weight:800}
+.logo b+b{color:#8fb012}
+.foto{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.foto.gross{width:150px;height:150px;display:block;margin:4px auto 28px}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gruen-dunkel);font-weight:700;margin:0 0 12px}
+.marke{display:inline-block;background:var(--gruen);color:#1f2419;font-weight:800;font-size:19px;letter-spacing:.02em;border-radius:999px;padding:9px 22px;margin:0 0 18px}
+.dank{font-size:20px;line-height:1.3;font-weight:700;color:var(--gruen-dunkel);margin:0 0 14px}
+h1{font-size:28px;line-height:1.2;margin:0 0 20px;font-weight:800;letter-spacing:-.01em;color:var(--grau)}
+h1 em{font-style:normal;color:#8fb012}
+h2{font-size:20px;line-height:1.3;margin:0 0 16px;font-weight:800}
+p{margin:0 0 22px}
+.leise{color:var(--grau-text);font-size:15px}
+.klein{color:var(--grau-text);font-size:13px;line-height:1.45}
+.karte{background:var(--karte);border:1px solid var(--rand);border-radius:14px;padding:20px 18px;margin:0 0 24px;box-shadow:0 1px 2px rgba(31,36,25,.04),0 4px 16px rgba(31,36,25,.04)}
+.betrag{display:flex;flex-direction:column;align-items:center;gap:2px}
+.betrag span{color:var(--grau-text);font-size:15px;white-space:nowrap}
+.betrag strong{font-size:28px;font-weight:800;color:var(--grau)}
+.knopf{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;border-radius:12px;padding:15px 16px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;text-decoration:none;margin:0 0 14px}
+.knopf svg{width:22px;height:22px;flex:none}
+.k-gruen{background:var(--gruen);color:#1f2419}
+.k-wa{background:#1f8f4e;color:#fff}
+.k-rand{background:#fff;color:var(--grau);border:1px solid #cfd6c2}
+.textlink{display:block;width:100%;background:none;border:0;padding:14px 10px;font:inherit;font-size:15px;color:var(--gruen-dunkel);text-decoration:underline;cursor:pointer;text-align:center}
+.schritte{list-style:none;padding:0;margin:4px 0 18px;counter-reset:s}
+.schritte li{position:relative;padding:0 0 18px 42px;counter-increment:s;font-size:16px}
+.schritte li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#1f2419;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.feld label{display:block;font-size:14px;color:var(--grau-text);margin:0 0 4px}
+.feld input[type=text]{width:100%;border:1px solid #cfd6c2;border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--grau)}
+.schalter{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0;font-size:15px;cursor:pointer}
+.schalter input{width:22px;height:22px;accent-color:#7a9612}
+.check{list-style:none;padding:0;margin:0 0 14px}
+.check li{position:relative;padding:0 0 14px 34px}
+.check li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border:2px solid var(--gruen);border-radius:5px;background:#fff}
+.vorteile{list-style:none;padding:0;margin:0}
+.vorteile li{position:relative;padding:0 0 14px 28px}
+.vorteile li::before{content:"✓";position:absolute;left:4px;top:0;color:#7a9612;font-weight:800}
+video{width:100%;border-radius:14px;display:block;background:#000;margin:0 0 24px;max-height:70vh}
+.verein{display:flex;align-items:center;gap:14px;margin:0 0 20px}
+.verein img{width:58px;height:auto;flex:none}
+.kontakt{display:flex;gap:14px;align-items:center}
+.kontakt .foto{width:72px;height:72px}
+.kontakt strong{display:block;font-size:18px}
+.kontakt a{color:var(--gruen-dunkel);font-weight:700;text-decoration:none}
+.fuss{margin-top:40px;padding-top:18px;border-top:1px solid var(--rand);font-size:13px;color:var(--grau-text);text-align:center}
+.fuss a{color:var(--grau-text)}
+.fuss p{margin:8px 0 0;font-size:12px;line-height:1.45}
+/* mittig (Chris, 11.12.2026) – Listen und Eingaben bleiben links, damit sie gut lesbar sind */
+.seite{text-align:center}
+.kopf{justify-content:center}
+.schritte,.check,.vorteile,.feld,.schalter{text-align:left}
+.kontakt{justify-content:center;text-align:left}
+.verein{flex-direction:column;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="seite" id="app">
+  <noscript><p>Bitte JavaScript einschalten, damit die Seite angezeigt wird.</p></noscript>
+</main>
+
+<script>
+// ═══ EINSTELLUNGEN – hier ändern ════════════════════════════════════════════
+const EINSTELLUNGEN = {
+  // Link zum Google-Bewertungsformular (Google-Unternehmensprofil → „Rezensionen erhalten“ → Link kopieren)
+  googleLink: "https://g.page/r/CdwoLbMewWSfEBM/review",
+  // Buchungslinks (z. B. aus meetergo). Leer = der Knopf öffnet stattdessen WhatsApp mit dem Wunsch.
+  terminTelefon: "https://cal.meetergo.com/chrisheger/15-min-kennenlern-call",   // 15-Min.-Kennenlern-Call
+  terminFest: "https://cal.meetergo.com/chrisheger/erstberatung",      // Erstberatung
+  // Handynummer für WhatsApp und Anruf (international, ohne +)
+  handyWa: "4915146648979",
+  handyText: "0151 4664 8979",
+  impressum: "https://www.deutsches-maklerforum.de/chris-heger/impressum",
+  datenschutz: "https://www.deutsches-maklerforum.de/chris-heger/datenschutz",
+  // Erst auf true setzen, wenn die DMF Ersparnisgarantie bzw. Vereinsvorteile geprüft hat:
+  freigabe: { garantie: true, verein: true },   // Chris: keine DMF-Freigabe nötig (11.12.2026)
+};
+
+// ═══ THEMEN ═════════════════════════════════════════════════════════════════
+// betrag: darf ein gesparter Betrag gezeigt werden? · jahr: „im Jahr“ dahinter
+// mit/ohne: Text, den der Kunde an Freunde schickt (Link kommt automatisch dahinter)
+// frage: Überschrift auf Seite 2 ohne Betrag – wem soll der Kunde den Link schicken?
+// kosten: wessen Kosten gesenkt werden (fehlt = „Ihre Haushaltskosten“)
+// kopf: Überschrift für den Freund ohne Betrag · bei: Satzteil für „hat … 420 € im Jahr gespart“
+const THEMEN = {
+  allg: { spar: true, name: "Haushaltskosten-Check", frage: "Wer sollte seine Haushaltskosten auch mal checken lassen?", betrag: true, jahr: true, bei: "bei den Haushaltskosten",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b}. Lass deine doch auch mal checken:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt. Lass deine doch auch mal checken:",
+    kopf: "Lassen Sie Ihre Haushaltskosten kostenlos checken." },
+  kfz: { spar: true, name: "Kfz-Versicherung", frage: "Wer sollte seine Autoversicherung auch mal checken lassen?", betrag: true, jahr: true, bei: "bei der Autoversicherung",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b} bei der Autoversicherung. Lass deine doch auch mal checken:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Autoversicherung durchgecheckt. Lass deine doch auch mal checken:",
+    kopf: "Lassen Sie Ihre Autoversicherung kostenlos prüfen." },
+  haus: { spar: true, name: "Haus und Wohnung", frage: "Wer sollte sein Zuhause auch mal checken lassen?", betrag: true, jahr: true, bei: "bei den Kosten rund ums Haus",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b} rund ums Haus. Lass deine doch auch mal checken:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Kosten rund ums Haus durchgecheckt. Lass deine doch auch mal checken:",
+    kopf: "Lassen Sie Ihre Kosten rund ums Haus kostenlos checken." },
+  garantie: { spar: true, name: "Ersparnisgarantie", frage: "Wer sollte seine Haushaltskosten auch mal checken lassen?", betrag: true, jahr: true, bei: "bei den Haushaltskosten",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich zahle jetzt {b} weniger. Lass deine doch auch mal checken:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt. Lass deine doch auch mal checken:",
+    kopf: "Lassen Sie Ihre Haushaltskosten kostenlos checken." },
+  // Gewerbe: hier ruhig „Versicherungskosten“ – Firmen gehen damit anders um (Chris, 11.12.2026)
+  gewerbe: { spar: true, name: "Gewerbe", frage: "Wer hat auch eine eigene Firma?", betrag: true, jahr: true, bei: "bei den betrieblichen Versicherungskosten",
+    kosten: "die Versicherungskosten Ihrer Firma",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat die Versicherungskosten meiner Firma durchgecheckt – ich spare jetzt {b}. Frag ihn doch auch mal:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat die Versicherungskosten meiner Firma durchgecheckt. Frag ihn doch auch mal:",
+    kopf: "Lassen Sie die Versicherungskosten Ihrer Firma checken." },
+  baufi: { name: "Baufinanzierung", frage: "Wer plant auch gerade ein Zuhause?", betrag: false,
+    ohne: "Hi! Ich habe meine Baufinanzierung mit Chris Heger vom Deutschen Maklerforum gemacht. Falls du auch was planst, schau mal:",
+    kopf: "Sprechen Sie mit mir über Ihre Baufinanzierung." },
+  kredit: { name: "Kleinkredit", frage: "Wer plant auch gerade eine größere Anschaffung?", betrag: false,
+    ohne: "Hi! Ich habe meinen Kredit über Chris Heger vom Deutschen Maklerforum gemacht. Falls du auch was finanzieren willst, schau mal:",
+    kopf: "Sprechen Sie mit mir über Ihren Kredit." },
+  // BU ohne Betrag: hier spart man nicht, man sichert sich passend ab (Chris, 11.12.2026)
+  bu: { name: "Berufsunfähigkeit", frage: "Wer sollte seine Arbeitskraft auch absichern?", betrag: false,
+    ohne: "Hi! Ich habe mit Chris Heger vom Deutschen Maklerforum meine Arbeitskraft passend abgesichert. Hast du das schon? Schau mal:",
+    kopf: "Ist Ihre Arbeitskraft passend abgesichert?" },
+  steuerfrei: { name: "Steuerfrei-Prinzip", frage: "Wer sollte das Steuerfrei-Prinzip auch kennen?", betrag: false,
+    ohne: "Hi! Kennst du das Steuerfrei-Prinzip für die Altersvorsorge? Hab ich mit Chris Heger vom Deutschen Maklerforum gemacht. Das Video dauert keine Minute:",
+    kopf: "Das Steuerfrei-Prinzip* in 37 Sekunden" },
+  // ersetzt „Rente und Vorsorge“; kombiniert mit dem Steuerfrei-Prinzip (Chris, 11.12.2026, Beratungstool Kinder)
+  kinder: { name: "Kindersparen und Kindergutachten", frage: "Wer hat auch Kinder oder Enkel?", betrag: false,
+    ohne: "Hi! Ich habe mit Chris Heger vom Deutschen Maklerforum ein Kindergutachten gemacht – Sparen und Absicherung fürs Kind, auf Wunsch mit dem Steuerfrei-Prinzip. Schau mal:",
+    kopf: "Das Kindergutachten: Sparen und Absicherung für Ihr Kind" },
+  verein: { name: "Vereinsförderung SV 09", frage: "Wer ist auch im SV 09 Flörsheim?", betrag: true, jahr: true, bei: "bei den Haushaltskosten",
+    mit: "Hi! Bist du auch im SV 09 Flörsheim? Chris Heger vom Deutschen Maklerforum hat ein Vorteilsprogramm für Mitglieder, ich spare damit {b}. Schau mal:",
+    ohne: "Hi! Bist du auch im SV 09 Flörsheim? Chris Heger vom Deutschen Maklerforum hat ein Vorteilsprogramm für Mitglieder. Schau mal:",
+    kopf: "Vorteilsprogramm exklusiv für Mitglieder des SV 09 Flörsheim" },
+};
+
+// Emoji hinter der Überschrift beim Freund (Seite 3, ohne Betrag)
+const EMOJI = { allg: "✅", kfz: "🚗", haus: "🏠", garantie: "✅", gewerbe: "🏢", baufi: "🏡", kredit: "💶",
+  bu: "💪", steuerfrei: "💡", kinder: "🧸", verein: "⚽" };
+
+// ═══ AB HIER NICHTS ÄNDERN ══════════════════════════════════════════════════
+const E = EINSTELLUNGEN;
+// Nur auf dem eigenen Rechner: ?vorschau zeigt auch die noch nicht freigegebenen Teile (Garantie, Verein)
+if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSearchParams(location.search).has("vorschau")) {
+  E.freigabe = { garantie: true, verein: true };
+  // nur zum Ansehen: Platzhalter, solange die echten Buchungslinks fehlen
+  E.terminTelefon ||= "#vorschau-telefontermin";
+  E.terminFest ||= "#vorschau-beratungstermin";
+}
+const app = document.getElementById("app");
+const euro = (n) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 }).format(n) + " €";
+
+function lesen(code) {
+  try {
+    const s = code.replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(s + "===".slice((s.length + 3) % 4));
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+  } catch { return null; }
+}
+function schreiben(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+const text = (v, max = 60) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+function pruefen(d) {
+  d = d && typeof d === "object" ? d : {};
+  const t = THEMEN[d.t] ? d.t : "allg";
+  const b = Number(d.b);
+  return {
+    a: text(d.a), n: text(d.n, 40), t, c: /^[a-z0-9]{4,12}$/i.test(d.c || "") ? d.c : "",
+    b: THEMEN[t].betrag && Number.isFinite(b) && b >= 1 && b <= 1000000 ? Math.round(b) : null,
+  };
+}
+const betragText = (th, b) => (euro(b) + (th.jahr ? " im Jahr" : "")).replace(/ /g, "\u00a0");   // nicht mitten im Betrag umbrechen
+const erlaubt = (t) => !(t === "verein" && !E.freigabe.verein);
+
+// kleine Helfer zum Bauen (Text immer über textContent – nie als HTML)
+function el(tag, attr = {}, ...kinder) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attr)) {
+    if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v === true) n.setAttribute(k, "");
+    else if (v !== false && v != null) n.setAttribute(k, v);
+  }
+  for (const k of kinder.flat()) if (k) n.append(k);
+  return n;
+}
+const ICON = {
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg>',
+  stern: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+  kalender: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  telefon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+};
+function knopf(art, icon, beschriftung, attr) {
+  const k = el(attr.href ? "a" : "button", { class: "knopf " + art, ...attr });
+  if (icon) k.insertAdjacentHTML("afterbegin", ICON[icon]);
+  k.append(beschriftung);
+  return k;
+}
+const waLink = (nr, t) => `https://wa.me/${nr}?text=${encodeURIComponent(t)}`;
+const waTeilen = (t) => `https://wa.me/?text=${encodeURIComponent(t)}`;
+const seitenAdresse = () => location.href.split("#")[0];
+
+function kopf() {
+  const logo = el("div", { class: "logo" });
+  logo.insertAdjacentHTML("afterbegin",
+    '<svg viewBox="0 0 14 14" aria-hidden="true"><rect width="11" height="2" fill="#4a4a4a"/><rect x="12" width="2" height="11" fill="#4a4a4a"/>' +
+    '<rect y="3" width="2" height="11" fill="#a2c617"/><rect x="3" y="3" width="8" height="2" fill="#4a4a4a"/><rect x="3" y="6" width="5" height="5" fill="#a2c617"/>' +
+    '<rect x="9" y="6" width="2" height="5" fill="#4a4a4a"/><rect x="3" y="12" width="11" height="2" fill="#a2c617"/></svg>');
+  logo.append(el("div", {}, el("b", { text: "DEUTSCHES" }), el("b", { text: "MAKLERFORUM" })));
+  return el("header", { class: "kopf" }, logo);
+}
+function fuss() {
+  return el("footer", { class: "fuss" },
+    el("a", { href: E.impressum, target: "_blank", rel: "noopener", text: "Impressum" }), " · ",
+    el("a", { href: E.datenschutz, target: "_blank", rel: "noopener", text: "Datenschutz" }),
+    el("p", { text: "Chris Heger · Versicherungsmakler beim Deutschen Maklerforum, frei in der Produktauswahl. " +
+      "Diese Seite speichert keine Daten. Ihre Angaben stehen nur im Link und werden nicht an den Server geschickt; " +
+      "der Seitenanbieter (GitHub) verarbeitet beim Aufruf technisch nötige Zugriffsdaten wie die IP-Adresse." }));
+}
+function zeige(...teile) {
+  app.replaceChildren(kopf(), ...teile.filter(Boolean), fuss());   // leere Teile (z. B. ohne Betrag) weglassen
+  window.scrollTo(0, 0);
+}
+
+// ─── Seite 1: Dank + Google-Bewertung ───────────────────────────────────────
+function seite1(d) {
+  const googleKnopf = E.googleLink
+    ? knopf("k-gruen", "stern", "Bei Google bewerten", {
+      href: E.googleLink, target: "_blank", rel: "noopener",
+      // Google öffnet sich in einem neuen Fenster; kommt der Kunde zurück, steht hier schon Seite 2
+      onclick: () => { setTimeout(() => seite2(d), 400); },
+    })
+    : el("p", { class: "karte klein", text: "Hinweis für Chris: Der Google-Link fehlt noch in den Einstellungen oben in index.html." });
+  zeige(
+    el("img", { class: "foto gross", src: "bilder/chris.jpg", alt: "Chris Heger" }),
+    // Einstieg nach Chris (11.12.2026): kurzer, selbstbewusster Dank, dann das Ergebnis, dann die Bitte – keine Sterne vorgeben
+    ...(d.b != null && THEMEN[d.t]
+      ? [el("p", { class: "dank", text: d.a ? `Danke für Ihr Vertrauen, ${d.a}!\u00a0💚` : "Danke für Ihr Vertrauen!\u00a0💚" }),
+         el("h1", { text: `Wir konnten ${THEMEN[d.t].kosten || "Ihre Haushaltskosten"} um ${betragText(THEMEN[d.t], d.b)} senken!\u00a0🎉` })]
+      : [el("h1", { text: d.a ? `Danke für Ihr Vertrauen, ${d.a}!\u00a0💚` : "Danke für Ihr Vertrauen!\u00a0💚" })]),
+    el("p", { text: "Erzählen Sie bei Google in zwei, drei Sätzen, wie Sie unseren Termin erlebt haben\u00a0✍️ Damit helfen Sie anderen, die gerade jemanden suchen, dem sie vertrauen können.\u00a0🤝" }),
+    googleKnopf,
+    el("button", { class: "textlink", onclick: () => seite2(d), text: "Gleich weiterempfehlen\u00a0👉" }),
+  );
+}
+
+// ─── Seite 2: Empfehlen ─────────────────────────────────────────────────────
+function seite2(d) {
+  const th = THEMEN[d.t];
+  const mitBetrag = d.b != null;
+  const name = el("input", { type: "text", id: "name", value: d.n, maxlength: "40", autocomplete: "given-name" });
+  const mit = el("input", { type: "checkbox", checked: true });
+  const nachricht = () => {
+    const n = text(name.value, 40);
+    const betragAn = mitBetrag && mit.checked;
+    const daten = { n, t: d.t, c: d.c };
+    if (betragAn) daten.b = d.b;
+    const link = `${seitenAdresse()}#f=${schreiben(daten)}`;
+    let satz = (betragAn ? th.mit : th.ohne).replace("{b}", mitBetrag ? betragText(th, d.b) : "");
+    if (d.t === "garantie" && E.freigabe.garantie) satz = satz.replace(/ Lass deine/, " Für Neukunden gibt es sogar eine Ersparnisgarantie. Lass deine");
+    return `${satz} ${link}`;
+  };
+  const teilen = knopf("k-wa", "wa", "Per WhatsApp empfehlen", {
+    href: "#", target: "_blank", rel: "noopener",
+    onclick: (ev) => { ev.currentTarget.href = waTeilen(nachricht()); },
+  });
+  zeige(
+    el("p", { class: "marke", text: "🎁 Jetzt weiterempfehlen" }),
+    el("h1", { text: mitBetrag ? "Freunde lassen Freunde nicht zu viel zahlen.\u00a0😉" : (th.frage ? `${th.frage}\u00a0${EMOJI[d.t] || "😊"}` : "Wem gönnen Sie das auch?\u00a0😊") }),
+    mitBetrag && el("div", { class: "karte betrag" }, el("strong", { text: betragText(th, d.b) }), el("span", { text: "mehr in Ihrer Haushaltskasse\u00a0💰" })),
+    el("ol", { class: "schritte" },
+      el("li", { text: "📲 Schicken Sie Ihren persönlichen Link gerne per WhatsApp an 3 bis 5 Freunde oder Verwandte." }),
+      el("li", { text: "💬 Ihr Kontakt meldet sich bei mir, ganz unverbindlich." }),
+      el("li", { text: "🎁 Nach seinem ersten Termin bei mir bekommen Sie als Dankeschön einen Wunschgutschein über 30 € – einlösbar in über 500 Shops." })),
+    el("div", { class: "karte" },
+      el("div", { class: "feld" }, el("label", { for: "name", text: "Ihr Name in der Nachricht" }), name),
+      mitBetrag && el("label", { class: "schalter" }, el("span", { text: `Die ${euro(d.b)} in der Nachricht nennen` }), mit)),
+    teilen,
+    el("p", { class: "klein", text: "Den Text können Sie in WhatsApp vor dem Senden noch ändern. Der Gutschein gilt je empfohlener Person, die noch nicht Kunde bei mir ist. Er ist ein Dankeschön für Ihre Empfehlung – nicht für eine Bewertung." }),
+    E.googleLink && el("a", { class: "textlink", href: E.googleLink, target: "_blank", rel: "noopener", text: "Noch nicht bei Google bewertet? Hier geht’s hin." }),
+  );
+}
+
+// ─── Seite 3: für die empfohlene Person ─────────────────────────────────────
+function seite3(d) {
+  if (!erlaubt(d.t)) d = { ...d, t: "allg" };
+  const t3 = THEMEN[d.t];
+  const von = d.n || "Ihr Kontakt";
+  const code = d.c ? ` (Code E-${d.c})` : "";
+  const thema = d.t === "allg" ? "" : ` und interessiere mich für ${t3.name}`;
+  // Wunsch steht am Ende, damit der Freund direkt weiterschreiben kann (z. B. wann er erreichbar ist)
+  const wa = (wunsch) => waLink(E.handyWa, `Hallo Herr Heger, ich komme über die Empfehlung von ${von}${thema}.${code}\n${wunsch}`);
+  const teile = [];
+
+  if (d.t === "verein") {
+    teile.push(el("div", { class: "verein" },
+      el("img", { src: "bilder/wappen-sv09.png", alt: "Wappen SV 09 Flörsheim" }),
+      el("div", {}, el("p", { class: "kicker", text: "Gemeinsam stark" }), el("h1", { text: `${t3.kopf}\u00a0${EMOJI.verein}` }))));
+    if (d.b != null) teile.push(el("p", { style: "font-weight:700;margin-bottom:4px", text: `${von} hat ${t3.bei} ${betragText(t3, d.b)} gespart.` }));
+  } else {
+    teile.push(el("p", { class: "marke", text: `👋 Empfehlung von ${von}` }));
+    teile.push(el("h1", { text: d.b != null ? `${von} hat ${t3.bei} ${betragText(t3, d.b)} gespart.\u00a0🎉` : `${t3.kopf}\u00a0${EMOJI[d.t] || ""}`.trim() }));
+  }
+  // „Versicherungsmakler“ steht nur noch im Kleingedruckten unten; oben: Haushaltskosten (Spar-Themen) bzw. Deutsches Maklerforum
+  const kosten = t3.kosten || "Ihre Haushaltskosten";
+  const wer = t3.spar ? `Ich helfe Ihnen, ${kosten} zu senken.` : "Ich bin Chris Heger vom Deutschen Maklerforum.";
+  if (d.b != null) teile.push(el("p", { class: "leise", text: `Bei Ihnen kann das Ergebnis anders sein. ${t3.spar ? `Ich helfe Ihnen gern, ${kosten} zu senken – ich schaue es mir kostenlos für Sie an.` : "Ich schaue es mir gern kostenlos für Sie an."}` }));
+  else if (!["steuerfrei", "verein", "kinder"].includes(d.t)) teile.push(el("p", { class: "leise", text: `${von} hat mich Ihnen empfohlen. ${wer}` }));
+
+  if (d.t === "steuerfrei") {
+    teile.push(el("video", { src: "video/steuerfrei.mp4", poster: "video/steuerfrei-vorschau.jpg", controls: true, playsinline: true, preload: "metadata" }));
+    teile.push(el("div", { class: "karte" }, el("h2", { text: "Passt das zu Ihnen?\u00a0🤔" }),
+      el("ul", { class: "check" },
+        el("li", { text: "Sie sparen langfristig für Ihr Alter." }),
+        el("li", { text: "Ein Elternteil ist rund 20–30 Jahre älter als Sie." }),
+        el("li", { text: "Sie möchten Ihre Rendite später selbst behalten." })),
+      el("p", { style: "margin:0;font-weight:800", text: "Zweimal Ja? Dann sollten wir sprechen." })));
+  }
+  // Kinder: Kindergutachten (Beratungstool Kinder der DMF) + Steuerfrei-Prinzip
+  if (d.t === "kinder") {
+    teile.push(el("p", { class: "leise", text: `${von} hat mich Ihnen empfohlen. Im Kindergutachten schauen wir gemeinsam: Wofür soll gespart werden, wie nutzen Sie das Kindergeld clever – und ist Ihr Kind gut abgesichert?` }));
+    teile.push(el("div", { class: "karte" }, el("h2", { text: "Wofür möchten Sie sparen?\u00a0🎯" }),
+      el("ul", { class: "vorteile" },
+        el("li", { text: "Führerschein und erstes Auto" }),
+        el("li", { text: "Ausbildung oder Studium" }),
+        el("li", { text: "Die erste eigene Wohnung" }))));
+    teile.push(el("div", { class: "karte" }, el("h2", { text: "Clever kombiniert\u00a0💡" }),
+      el("p", { text: "Mit dem Steuerfrei-Prinzip kann das Ersparte für Ihr Kind später steuerfrei ankommen.*" }),
+      el("video", { src: "video/steuerfrei.mp4", poster: "video/steuerfrei-vorschau.jpg", controls: true, playsinline: true, preload: "metadata", style: "margin:0" })));
+  }
+  // Ersparnisgarantie: gleicher Text und gleiche Bedingungen auf der Garantie- und der SV-09-Seite
+  const GARANTIE = "Ich garantiere Ihnen eine Ersparnis von mindestens 200 € im ersten Jahr nach Umsetzung meiner Empfehlungen. Erreichen wir das nicht, erstatte ich Ihnen die Differenz einmalig.";
+  const GARANTIE_BEDINGUNGEN = "Gilt für Neukunden (noch kein DMF-Kunde) mit mindestens 4 Verträgen aus Kfz, Haftpflicht, Hausrat, Unfall, Rechtsschutz, Gebäude, Strom oder Gas; bei weniger Verträgen anteilig. Gilt, solange ich Ihre Verträge ohne zusätzliche Kosten betreue und vergleichbare Verträge ohne oder mit besseren Leistungen anbieten kann.";
+  if (d.t === "garantie" && E.freigabe.garantie) {
+    teile.push(el("div", { class: "karte" }, el("h2", { text: "Meine Ersparnisgarantie\u00a0✅" }),
+      el("p", { text: GARANTIE }),
+      el("p", { class: "klein", text: GARANTIE_BEDINGUNGEN })));
+  }
+  if (d.t === "verein") {
+    teile.push(el("div", { class: "karte" }, el("h2", { text: "Ihr blauer Vereinsvorteil\u00a0💙" }),
+      el("ul", { class: "vorteile" },
+        // nur diese zwei Punkte (Chris, 11.12.2026)
+        E.freigabe.garantie && el("li", { text: "Meine Ersparnisgarantie: mindestens 200 € im ersten Jahr" }),
+        el("li", { text: "Indirekte Spende an den Verein durch eine Rückführung durch mich" })),
+      // Bedingungen wie auf der Garantie-Seite (Chris, 11.12.2026)
+      E.freigabe.garantie && el("p", { class: "klein", style: "margin:6px 0 0", text: `Zur Ersparnisgarantie: ${GARANTIE} ${GARANTIE_BEDINGUNGEN}` })));
+  }
+
+  // Mit Buchungslinks (Chris, 11.12.2026): der Freund bucht sofort einen Telefon- oder Beratungstermin.
+  // Ohne Links: wie bisher alles über WhatsApp.
+  const neu = { target: "_blank", rel: "noopener" };
+  const waKnopf = (stil) => knopf(stil, "wa", "WhatsApp schreiben", { href: wa("Bitte melden Sie sich bei mir."), ...neu });
+  if (E.terminTelefon || E.terminFest) {
+    teile.push(E.terminTelefon
+      ? knopf("k-gruen", "telefon", "Kennenlern-Call (15 Min.)", { href: E.terminTelefon, ...neu })
+      : knopf("k-rand", "telefon", "Rückruf erbitten", { href: wa("Bitte rufen Sie mich zurück. Am besten erreichen Sie mich: "), ...neu }));
+    teile.push(E.terminFest
+      ? knopf(E.terminTelefon ? "k-rand" : "k-gruen", "kalender", "Erstberatung buchen", { href: E.terminFest, ...neu })
+      : knopf("k-rand", "kalender", "Termin anfragen", { href: wa("Ich möchte gern einen Termin vereinbaren."), ...neu }));
+    teile.push(el("p", { class: "klein", text: `Bitte schreiben Sie bei der Buchung dazu: Empfehlung von ${von}.` }));
+    teile.push(waKnopf("k-rand"));
+  } else {
+    teile.push(waKnopf("k-wa"));
+    teile.push(knopf("k-rand", "kalender", "Termin anfragen", { href: wa("Ich möchte gern einen Termin vereinbaren."), ...neu }));
+    teile.push(knopf("k-rand", "telefon", "Rückruf erbitten", { href: wa("Bitte rufen Sie mich zurück. Am besten erreichen Sie mich: "), ...neu }));
+  }
+
+  teile.push(el("div", { class: "karte kontakt", style: "margin-top:8px" },
+    el("img", { class: "foto", src: "bilder/chris.jpg", alt: "Chris Heger" }),
+    el("div", {}, el("strong", { text: "Chris Heger" }),
+      el("div", { class: "klein", text: "Deutsches Maklerforum" }),
+      el("a", { href: `tel:+${E.handyWa}`, text: E.handyText }))));
+
+  if (d.t === "steuerfrei" || d.t === "kinder") teile.push(el("p", { class: "klein", text: "* Steuerfrei ist nur die Leistung beim Tod der versicherten Person, Entnahmen vorher werden versteuert. Erbschaftsteuer kann anfallen. Beispielzahlen im Video, keine Steuer- oder Rechtsberatung." }));
+  zeige(...teile);
+}
+
+// ─── Start ──────────────────────────────────────────────────────────────────
+function start() {
+  const h = location.hash.slice(1);
+  const art = h.slice(0, 2);
+  const roh = h.slice(2);
+  if (art === "f=") return seite3(pruefen(lesen(roh)));
+  const d = pruefen(art === "k=" ? lesen(roh) : null);
+  if (!erlaubt(d.t)) d.t = "allg";
+  return seite1(d);
+}
+window.addEventListener("hashchange", start);
+start();
+</script>
+</body>
+</html>
