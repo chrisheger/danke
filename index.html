@@ -43,6 +43,10 @@ p{margin:0 0 22px}
 .k-rand{background:#fff;color:var(--grau);border:1px solid #cfd6c2}
 .textlink{display:block;width:100%;background:none;border:0;padding:14px 10px;font:inherit;font-size:15px;color:var(--gruen-dunkel);text-decoration:underline;cursor:pointer;text-align:center}
 .schritte{list-style:none;padding:0;margin:4px 0 18px;counter-reset:s}
+/* Gutschein als Bild (Original-Motiv von Chris, 11.12.2026) */
+.gutschein{width:min(260px,82%);margin:2px auto 26px;padding:14px 14px 12px;text-align:center}
+.gutschein img{display:block;width:100%;height:auto;margin:0 auto 8px}
+.gutschein figcaption{font-size:15px;font-weight:700;line-height:1.35;color:var(--grau)}
 .schritte li{position:relative;padding:0 0 18px 42px;counter-increment:s;font-size:16px}
 .schritte li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#1f2419;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
 .feld label{display:block;font-size:14px;color:var(--grau-text);margin:0 0 4px}
@@ -165,15 +169,22 @@ if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && new URLSearchParams(
 const app = document.getElementById("app");
 const euro = (n) => new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 }).format(n) + " €";
 
-function lesen(code) {
+// Link-Daten: kurzes Format „Wert|Wert|…“ (seit 11.12.2026, halb so lang) oder altes JSON – beides base64url
+const KUNDE_FELDER = ["a", "n", "t", "c", "b", "du"];
+const FREUND_FELDER = ["n", "t", "c", "b"];
+function lesen(code, felder) {
   try {
     const s = code.replace(/-/g, "+").replace(/_/g, "/");
     const bin = atob(s + "===".slice((s.length + 3) % 4));
-    return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+    const roh = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    if (roh.startsWith("{")) return JSON.parse(roh);
+    const teile = roh.split("|");
+    return Object.fromEntries(felder.map((f, i) => [f, teile[i] || ""]));
   } catch { return null; }
 }
-function schreiben(obj) {
-  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+function packen(werte) {
+  const roh = werte.map((w) => String(w ?? "").replace(/[|\s]+/g, " ").trim()).join("|").replace(/\|+$/, "");
+  const bytes = new TextEncoder().encode(roh);
   let bin = "";
   bytes.forEach((b) => { bin += String.fromCharCode(b); });
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -184,10 +195,15 @@ function pruefen(d) {
   const t = THEMEN[d.t] ? d.t : "allg";
   const b = Number(d.b);
   return {
-    a: text(d.a), n: text(d.n, 40), t, c: /^[a-z0-9]{4,12}$/i.test(d.c || "") ? d.c : "",
+    a: text(d.a), n: text(d.n, 40), t, c: /^[a-z0-9]{4,12}$/i.test(d.c || "") ? d.c : "", du: d.du === 1 || d.du === true || d.du === "1",
     b: THEMEN[t].betrag && Number.isFinite(b) && b >= 1 && b <= 1000000 ? Math.round(b) : null,
   };
 }
+// Du oder Sie: Seite 1 + 2 richten sich nach dem Kunden-Link (CRM merkt es je Kunde); Seite 3 für Fremde immer Sie
+let duzen = false;
+const sd = (sie, du) => (duzen ? du : sie);
+const duForm = (t) => String(t).replace(/\bIhren\b/g, "deinen").replace(/\bIhrem\b/g, "deinem").replace(/\bIhrer\b/g, "deiner")
+  .replace(/\bIhres\b/g, "deines").replace(/\bIhre\b/g, "deine").replace(/\bIhr\b/g, "dein");
 const betragText = (th, b) => (euro(b) + (th.jahr ? " im Jahr" : "")).replace(/ /g, "\u00a0");   // nicht mitten im Betrag umbrechen
 const erlaubt = (t) => !(t === "verein" && !E.freigabe.verein);
 
@@ -233,7 +249,7 @@ function fuss() {
     el("a", { href: E.impressum, target: "_blank", rel: "noopener", text: "Impressum" }), " · ",
     el("a", { href: E.datenschutz, target: "_blank", rel: "noopener", text: "Datenschutz" }),
     el("p", { text: "Chris Heger · Versicherungsmakler beim Deutschen Maklerforum, frei in der Produktauswahl. " +
-      "Diese Seite speichert keine Daten. Ihre Angaben stehen nur im Link und werden nicht an den Server geschickt; " +
+      `Diese Seite speichert keine Daten. ${sd("Ihre", "Deine")} Angaben stehen nur im Link und werden nicht an den Server geschickt; ` +
       "der Seitenanbieter (GitHub) verarbeitet beim Aufruf technisch nötige Zugriffsdaten wie die IP-Adresse." }));
 }
 function zeige(...teile) {
@@ -250,14 +266,17 @@ function seite1(d) {
       onclick: () => { setTimeout(() => seite2(d), 400); },
     })
     : el("p", { class: "karte klein", text: "Hinweis für Chris: Der Google-Link fehlt noch in den Einstellungen oben in index.html." });
+  const dank = `Danke für ${sd("Ihr", "dein")} Vertrauen${d.a ? `, ${d.a}` : ""}!\u00a0💚`;
+  const kosten = THEMEN[d.t]?.kosten || "Ihre Haushaltskosten";
   zeige(
     el("img", { class: "foto gross", src: "bilder/chris.jpg", alt: "Chris Heger" }),
     // Einstieg nach Chris (11.12.2026): kurzer, selbstbewusster Dank, dann das Ergebnis, dann die Bitte – keine Sterne vorgeben
     ...(d.b != null && THEMEN[d.t]
-      ? [el("p", { class: "dank", text: d.a ? `Danke für Ihr Vertrauen, ${d.a}!\u00a0💚` : "Danke für Ihr Vertrauen!\u00a0💚" }),
-         el("h1", { text: `Wir konnten ${THEMEN[d.t].kosten || "Ihre Haushaltskosten"} um ${betragText(THEMEN[d.t], d.b)} senken!\u00a0🎉` })]
-      : [el("h1", { text: d.a ? `Danke für Ihr Vertrauen, ${d.a}!\u00a0💚` : "Danke für Ihr Vertrauen!\u00a0💚" })]),
-    el("p", { text: "Erzählen Sie bei Google in zwei, drei Sätzen, wie Sie unseren Termin erlebt haben\u00a0✍️ Damit helfen Sie anderen, die gerade jemanden suchen, dem sie vertrauen können.\u00a0🤝" }),
+      ? [el("p", { class: "dank", text: dank }),
+         el("h1", { text: `Wir konnten ${sd(kosten, duForm(kosten))} um ${betragText(THEMEN[d.t], d.b)} senken!\u00a0🎉` })]
+      : [el("h1", { text: dank })]),
+    el("p", { text: sd("Erzählen Sie bei Google in zwei, drei Sätzen, wie Sie unseren Termin erlebt haben\u00a0✍️ Damit helfen Sie anderen, die gerade jemanden suchen, dem sie vertrauen können.\u00a0🤝",
+      "Erzähl bei Google in zwei, drei Sätzen, wie du unseren Termin erlebt hast\u00a0✍️ Damit hilfst du anderen, die gerade jemanden suchen, dem sie vertrauen können.\u00a0🤝") }),
     googleKnopf,
     el("button", { class: "textlink", onclick: () => seite2(d), text: "Gleich weiterempfehlen\u00a0👉" }),
   );
@@ -272,9 +291,7 @@ function seite2(d) {
   const nachricht = () => {
     const n = text(name.value, 40);
     const betragAn = mitBetrag && mit.checked;
-    const daten = { n, t: d.t, c: d.c };
-    if (betragAn) daten.b = d.b;
-    const link = `${seitenAdresse()}#f=${schreiben(daten)}`;
+    const link = `${seitenAdresse()}#f=${packen([n, d.t, d.c, betragAn ? d.b : ""])}`;   // Reihenfolge wie FREUND_FELDER
     let satz = (betragAn ? th.mit : th.ohne).replace("{b}", mitBetrag ? betragText(th, d.b) : "");
     if (d.t === "garantie" && E.freigabe.garantie) satz = satz.replace(/ Lass deine/, " Für Neukunden gibt es sogar eine Ersparnisgarantie. Lass deine");
     return `${satz} ${link}`;
@@ -285,17 +302,22 @@ function seite2(d) {
   });
   zeige(
     el("p", { class: "marke", text: "🎁 Jetzt weiterempfehlen" }),
-    el("h1", { text: mitBetrag ? "Freunde lassen Freunde nicht zu viel zahlen.\u00a0😉" : (th.frage ? `${th.frage}\u00a0${EMOJI[d.t] || "😊"}` : "Wem gönnen Sie das auch?\u00a0😊") }),
-    mitBetrag && el("div", { class: "karte betrag" }, el("strong", { text: betragText(th, d.b) }), el("span", { text: "mehr in Ihrer Haushaltskasse\u00a0💰" })),
+    el("h1", { text: mitBetrag ? "Freunde lassen Freunde nicht zu viel zahlen.\u00a0😉" : (th.frage ? `${th.frage}\u00a0${EMOJI[d.t] || "😊"}` : sd("Wem gönnen Sie das auch?\u00a0😊", "Wem gönnst du das auch?\u00a0😊")) }),
+    mitBetrag && el("div", { class: "karte betrag" }, el("strong", { text: betragText(th, d.b) }), el("span", { text: `mehr in ${sd("Ihrer", "deiner")} Haushaltskasse\u00a0💰` })),
     el("ol", { class: "schritte" },
-      el("li", { text: "📲 Schicken Sie Ihren persönlichen Link gerne per WhatsApp an 3 bis 5 Freunde oder Verwandte." }),
-      el("li", { text: "💬 Ihr Kontakt meldet sich bei mir, ganz unverbindlich." }),
-      el("li", { text: "🎁 Nach seinem ersten Termin bei mir bekommen Sie als Dankeschön einen Wunschgutschein über 30 € – einlösbar in über 500 Shops." })),
+      el("li", { text: sd("📲 Schicken Sie Ihren persönlichen Link gerne per WhatsApp an 3 bis 5 Freunde oder Verwandte.", "📲 Schick deinen persönlichen Link gerne per WhatsApp an 3 bis 5 Freunde oder Verwandte.") }),
+      el("li", { text: sd("💬 Ihr Kontakt meldet sich bei mir, ganz unverbindlich.", "💬 Dein Kontakt meldet sich bei mir, ganz unverbindlich.") }),
+      el("li", { text: `🎁 Nach seinem ersten Termin bei mir ${sd("bekommen Sie", "bekommst du")} als Dankeschön einen Wunschgutschein über 30 € – einlösbar in über 500 Shops.` })),
+    // Gutschein als Bild, damit das Dankeschön greifbar wird (Chris, 11.12.2026)
+    el("figure", { class: "karte gutschein" },
+      el("img", { src: "bilder/gutschein.webp", alt: "Wunschgutschein – einlösbar in über 500 Shops", width: "368", height: "523" }),
+      el("figcaption", { text: `${sd("Ihr", "Dein")} Dankeschön: Wunschgutschein über 30\u00a0€` })),
     el("div", { class: "karte" },
-      el("div", { class: "feld" }, el("label", { for: "name", text: "Ihr Name in der Nachricht" }), name),
+      el("div", { class: "feld" }, el("label", { for: "name", text: sd("Ihr Name in der Nachricht", "Dein Name in der Nachricht") }), name),
       mitBetrag && el("label", { class: "schalter" }, el("span", { text: `Die ${euro(d.b)} in der Nachricht nennen` }), mit)),
     teilen,
-    el("p", { class: "klein", text: "Den Text können Sie in WhatsApp vor dem Senden noch ändern. Der Gutschein gilt je empfohlener Person, die noch nicht Kunde bei mir ist. Er ist ein Dankeschön für Ihre Empfehlung – nicht für eine Bewertung." }),
+    el("p", { class: "klein", text: sd("Den Text können Sie in WhatsApp vor dem Senden noch ändern. Der Gutschein gilt je empfohlener Person, die noch nicht Kunde bei mir ist. Er ist ein Dankeschön für Ihre Empfehlung – nicht für eine Bewertung.",
+      "Den Text kannst du in WhatsApp vor dem Senden noch ändern. Der Gutschein gilt je empfohlener Person, die noch nicht Kunde bei mir ist. Er ist ein Dankeschön für deine Empfehlung – nicht für eine Bewertung.") }),
     E.googleLink && el("a", { class: "textlink", href: E.googleLink, target: "_blank", rel: "noopener", text: "Noch nicht bei Google bewertet? Hier geht’s hin." }),
   );
 }
@@ -362,7 +384,8 @@ function seite3(d) {
       el("ul", { class: "vorteile" },
         // nur diese zwei Punkte (Chris, 11.12.2026)
         E.freigabe.garantie && el("li", { text: "Meine Ersparnisgarantie: mindestens 200 € im ersten Jahr" }),
-        el("li", { text: "Indirekte Spende an den Verein durch eine Rückführung durch mich" })),
+        // statt „indirekter Spende“ ein konkretes Ziel (Chris, 11.12.2026)
+        el("li", { text: "100 € Spende von mir für die defekte Heizung des Vereins – für jedes Mitglied, das neu Kunde bei mir wird" })),
       // Bedingungen wie auf der Garantie-Seite (Chris, 11.12.2026)
       E.freigabe.garantie && el("p", { class: "klein", style: "margin:6px 0 0", text: `Zur Ersparnisgarantie: ${GARANTIE} ${GARANTIE_BEDINGUNGEN}` })));
   }
@@ -401,10 +424,12 @@ function start() {
   const h = location.hash.slice(1);
   const art = h.slice(0, 2);
   const roh = h.slice(2);
-  if (art === "f=") return seite3(pruefen(lesen(roh)));
-  const d = pruefen(art === "k=" ? lesen(roh) : null);
+  if (art === "f=") { duzen = false; return seite3(pruefen(lesen(roh, FREUND_FELDER))); }
+  const d = pruefen(art === "k=" || art === "e=" ? lesen(roh, KUNDE_FELDER) : null);
+  duzen = d.du;
   if (!erlaubt(d.t)) d.t = "allg";
-  return seite1(d);
+  // #e= kommt aus der WhatsApp, in der der Google-Link schon steht → gleich die Empfehlungsseite (Chris, 11.12.2026)
+  return art === "e=" ? seite2(d) : seite1(d);
 }
 window.addEventListener("hashchange", start);
 start();
