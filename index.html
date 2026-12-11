@@ -75,6 +75,9 @@ p{margin:0 0 22px}
 .check li{position:relative;padding:0 0 14px 34px}
 .check li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border:2px solid var(--gruen);border-radius:5px;background:#fff}
 .vorteile{list-style:none;padding:0;margin:0}
+/* Vertrauens-Zeile über den Termin-Knöpfen beim Freund (Chris, 11.12.2026: über 300 Produktpartner) */
+.vertrauen{list-style:none;padding:0;margin:2px 0 18px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:15px;font-weight:700;color:var(--gruen-dunkel)}
+.vertrauen li::before{content:"✓\00a0";color:#7a9612;font-weight:800}
 .vorteile li{position:relative;padding:0 0 14px 28px}
 .vorteile li::before{content:"✓";position:absolute;left:4px;top:0;color:#7a9612;font-weight:800}
 video{width:100%;border-radius:14px;display:block;background:#000;margin:0 0 24px;max-height:70vh}
@@ -121,53 +124,55 @@ const EINSTELLUNGEN = {
 
 // ═══ THEMEN ═════════════════════════════════════════════════════════════════
 // betrag: darf ein gesparter Betrag gezeigt werden? · jahr: „im Jahr“ dahinter
-// mit/ohne: Text, den der Kunde an Freunde schickt (Link kommt automatisch dahinter)
+// mit/ohne: Text, den der Kunde an Freunde schickt (Link kommt automatisch dahinter). Aufbau (Chris, 11.12.2026: sonst zu dünn):
+//   was der Kunde erlebt hat · \n\n über 300 Produktpartner (Chris, 11.12.2026), warum es sich lohnt + kostenlos/unverbindlich · letzter Satz mit „:“ wird fett, Link darunter
 // frage: Überschrift auf Seite 2 ohne Betrag – wem soll der Kunde den Link schicken?
 // kosten: wessen Kosten gesenkt werden (fehlt = „Ihre Haushaltskosten“)
 // kopf: Überschrift für den Freund ohne Betrag · bei: Satzteil für „hat … 420 € im Jahr gespart“
 const THEMEN = {
   allg: { spar: true, name: "Haushaltskosten-Check", frage: "Wer sollte seine Haushaltskosten auch mal checken lassen?", betrag: true, jahr: true, bei: "bei den Haushaltskosten",
-    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b}. Lass deine doch auch mal checken:",
-    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt. Lass deine doch auch mal checken:",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b}.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
     kopf: "Lassen Sie Ihre Haushaltskosten kostenlos checken." },
   kfz: { spar: true, name: "Kfz-Versicherung", frage: "Wer sollte seine Autoversicherung auch mal checken lassen?", betrag: true, jahr: true, bei: "bei der Autoversicherung",
-    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b} bei der Autoversicherung. Lass deine doch auch mal checken:",
-    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Autoversicherung durchgecheckt. Lass deine doch auch mal checken:",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b} bei der Autoversicherung.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Autoversicherung durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
     kopf: "Lassen Sie Ihre Autoversicherung kostenlos prüfen." },
   haus: { spar: true, name: "Haus und Wohnung", frage: "Wer sollte sein Zuhause auch mal checken lassen?", betrag: true, jahr: true, bei: "bei den Kosten rund ums Haus",
-    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b} rund ums Haus. Lass deine doch auch mal checken:",
-    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Kosten rund ums Haus durchgecheckt. Lass deine doch auch mal checken:",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b} rund ums Haus.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Kosten rund ums Haus durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
     kopf: "Lassen Sie Ihre Kosten rund ums Haus kostenlos checken." },
   garantie: { spar: true, name: "Ersparnisgarantie", frage: "Wer sollte seine Haushaltskosten auch mal checken lassen?", betrag: true, jahr: true, bei: "bei den Haushaltskosten",
-    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich zahle jetzt {b} weniger. Lass deine doch auch mal checken:",
-    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt. Lass deine doch auch mal checken:",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich zahle jetzt {b} weniger.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
     kopf: "Lassen Sie Ihre Haushaltskosten kostenlos checken." },
   // Gewerbe: hier ruhig „Versicherungskosten“ – Firmen gehen damit anders um (Chris, 11.12.2026)
   gewerbe: { spar: true, name: "Gewerbe", frage: "Wer hat auch eine eigene Firma?", betrag: true, jahr: true, bei: "bei den betrieblichen Versicherungskosten",
     kosten: "die Versicherungskosten Ihrer Firma",
-    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat die Versicherungskosten meiner Firma durchgecheckt – ich spare jetzt {b}. Frag ihn doch auch mal:",
-    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat die Versicherungskosten meiner Firma durchgecheckt. Frag ihn doch auch mal:",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat die Versicherungskosten meiner Firma durchgecheckt – ich spare jetzt {b}.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man als Firma zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Frag ihn doch auch mal:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat die Versicherungskosten meiner Firma durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man als Firma zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Frag ihn doch auch mal:",
     kopf: "Lassen Sie die Versicherungskosten Ihrer Firma checken." },
   baufi: { name: "Baufinanzierung", frage: "Wer plant auch gerade ein Zuhause?", betrag: false,
-    ohne: "Hi! Ich habe meine Baufinanzierung mit Chris Heger vom Deutschen Maklerforum gemacht. Falls du auch was planst, schau mal:",
+    ohne: "Hi! Ich habe meine Baufinanzierung mit Chris Heger vom Deutschen Maklerforum gemacht – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und sucht die Finanzierung, die wirklich passt. Das erste Gespräch ist ganz unverbindlich, man kann ihm einfach per WhatsApp schreiben. Falls du auch was planst, schau mal:",
     kopf: "Sprechen Sie mit mir über Ihre Baufinanzierung." },
   kredit: { name: "Kleinkredit", frage: "Wer plant auch gerade eine größere Anschaffung?", betrag: false,
-    ohne: "Hi! Ich habe meinen Kredit über Chris Heger vom Deutschen Maklerforum gemacht. Falls du auch was finanzieren willst, schau mal:",
+    ohne: "Hi! Ich habe meinen Kredit über Chris Heger vom Deutschen Maklerforum gemacht – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und sucht ein Angebot, das passt. Das erste Gespräch ist ganz unverbindlich, man kann ihm einfach per WhatsApp schreiben. Falls du auch was finanzieren willst, schau mal:",
     kopf: "Sprechen Sie mit mir über Ihren Kredit." },
   // BU ohne Betrag: hier spart man nicht, man sichert sich passend ab (Chris, 11.12.2026)
   bu: { name: "Berufsunfähigkeit", frage: "Wer sollte seine Arbeitskraft auch absichern?", betrag: false,
-    ohne: "Hi! Ich habe mit Chris Heger vom Deutschen Maklerforum meine Arbeitskraft passend abgesichert. Hast du das schon? Schau mal:",
+    ohne: "Hi! Ich habe mit Chris Heger vom Deutschen Maklerforum meine Arbeitskraft passend abgesichert. Hast du das schon?\n\nWenn man nicht mehr arbeiten kann, fehlt schnell das ganze Einkommen. Er hat über 300 Produktpartner zur Auswahl und erklärt alles verständlich – das erste Gespräch ist ganz unverbindlich. Schau mal:",
     kopf: "Ist Ihre Arbeitskraft passend abgesichert?" },
   steuerfrei: { name: "Steuerfrei-Prinzip", frage: "Wer sollte das Steuerfrei-Prinzip auch kennen?", betrag: false,
-    ohne: "Hi! Kennst du das Steuerfrei-Prinzip für die Altersvorsorge? Hab ich mit Chris Heger vom Deutschen Maklerforum gemacht. Das Video dauert keine Minute:",
+    ohne: "Hi! Kennst du das Steuerfrei-Prinzip für die Altersvorsorge? Hab ich mit Chris Heger vom Deutschen Maklerforum gemacht – hätte ich gern früher gewusst.\n\nEr hat über 300 Produktpartner zur Auswahl und erklärt es in einem kurzen Video, danach kannst du ihm ganz unverbindlich schreiben. Das Video dauert keine Minute:",
     kopf: "Das Steuerfrei-Prinzip* in 37 Sekunden" },
   // ersetzt „Rente und Vorsorge“; kombiniert mit dem Steuerfrei-Prinzip (Chris, 11.12.2026, Beratungstool Kinder)
   kinder: { name: "Kindersparen und Kindergutachten", frage: "Wer hat auch Kinder oder Enkel?", betrag: false,
-    ohne: "Hi! Ich habe mit Chris Heger vom Deutschen Maklerforum ein Kindergutachten gemacht – Sparen und Absicherung fürs Kind, auf Wunsch mit dem Steuerfrei-Prinzip. Schau mal:",
+    ohne: "Hi! Ich habe mit Chris Heger vom Deutschen Maklerforum ein Kindergutachten gemacht – Sparen und Absicherung fürs Kind, auf Wunsch mit dem Steuerfrei-Prinzip.\n\nEr hat über 300 Produktpartner zur Auswahl, und man sieht auf einen Blick, was fürs Kind sinnvoll ist. Das erste Gespräch ist ganz unverbindlich, man kann ihm einfach per WhatsApp schreiben. Schau mal:",
     kopf: "Das Kindergutachten: Sparen und Absicherung für Ihr Kind" },
   verein: { name: "Vereinsförderung SV 09", frage: "Wer ist auch im SV 09 Flörsheim?", betrag: true, jahr: true, bei: "bei den Haushaltskosten",
-    mit: "Hi! Bist du auch im SV 09 Flörsheim? Chris Heger vom Deutschen Maklerforum hat ein Vorteilsprogramm für Mitglieder, ich spare damit {b}. Schau mal:",
-    ohne: "Hi! Bist du auch im SV 09 Flörsheim? Chris Heger vom Deutschen Maklerforum hat ein Vorteilsprogramm für Mitglieder. Schau mal:",
+    // Mit Garantie und Heizungs-Spende – die Nachricht war sonst zu dünn (Chris, 11.12.2026)
+    mit: "Hi! Bist du auch im SV 09 Flörsheim? Chris Heger vom Deutschen Maklerforum hat ein Vorteilsprogramm für uns Mitglieder – ich spare damit {b}.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut sich ganz unverbindlich deine Haushaltskosten an – mit Ersparnisgarantie: mindestens 200 € im ersten Jahr. Und für jedes Mitglied, das neu Kunde bei ihm wird, spendet er 100 € für die defekte Heizung im Verein. Schau mal:",
+    ohne: "Hi! Bist du auch im SV 09 Flörsheim? Chris Heger vom Deutschen Maklerforum hat ein Vorteilsprogramm für uns Mitglieder.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut sich ganz unverbindlich deine Haushaltskosten an – mit Ersparnisgarantie: mindestens 200 € im ersten Jahr. Und für jedes Mitglied, das neu Kunde bei ihm wird, spendet er 100 € für die defekte Heizung im Verein. Schau mal:",
     kopf: "Vorteilsprogramm exklusiv für Mitglieder des SV 09 Flörsheim" },
 };
 
@@ -312,7 +317,9 @@ function seite2(d) {
     const link = `${seitenAdresse()}#f=${packen([n, d.t, d.c, betragAn ? d.b : ""])}`;   // Reihenfolge wie FREUND_FELDER
     let satz = (betragAn ? th.mit : th.ohne).replace("{b}", mitBetrag ? betragText(th, d.b) : "");
     if (d.t === "garantie" && E.freigabe.garantie) satz = satz.replace(/ Lass deine/, " Für Neukunden gibt es sogar eine Ersparnisgarantie. Lass deine");
-    return `${satz} ${link}`;
+    // Letzter Satz („Schau mal:“ …) fett in eigene Zeile, Link darunter – wie in der WhatsApp an den Kunden (Chris, 11.12.2026)
+    const teil = satz.match(/^([\s\S]*[.!?])\s+([^.!?\n]+:)$/);
+    return teil ? `${teil[1]}\n\n*${teil[2]}*\n${link}` : `${satz}\n${link}`;
   };
   // Kreise zum Abhaken: jedes Öffnen von WhatsApp hakt einen ab (nur auf dieser Seite, es wird nichts gespeichert)
   const person = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.5-4.6 4-7.2 8.2-7.2s7.7 2.6 8.2 7.2z"/></svg>';
@@ -425,6 +432,11 @@ function seite3(d) {
       // Bedingungen wie auf der Garantie-Seite (Chris, 11.12.2026)
       E.freigabe.garantie && el("p", { class: "klein", style: "margin:6px 0 0", text: `Zur Ersparnisgarantie: ${GARANTIE} ${GARANTIE_BEDINGUNGEN}` })));
   }
+
+  // Direkt über den Knöpfen: was für ein Gespräch spricht (Chris, 11.12.2026: über 300 Produktpartner erwähnen)
+  teile.push(el("ul", { class: "vertrauen" },
+    el("li", { text: "Über 300 Produktpartner zur Auswahl" }),
+    el("li", { text: t3.spar || d.t === "verein" ? "Kostenlos und unverbindlich" : "Erstes Gespräch unverbindlich" })));
 
   // Mit Buchungslinks (Chris, 11.12.2026): der Freund bucht sofort einen Telefon- oder Beratungstermin.
   // Ohne Links: wie bisher alles über WhatsApp.
