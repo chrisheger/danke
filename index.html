@@ -6,15 +6,15 @@
 <meta name="robots" content="noindex">
 <title>Chris Heger · Deutsches Maklerforum</title>
 <!-- Vorschau-Karte in WhatsApp: Über diese Adresse laufen die Freundes-Links (#f=…). Kunden kommen über bewerten/
-     mit eigener Karte. Das Bild zeigt in der Mitte einen großen Knopf, weil WhatsApp am PC nur die Mitte klein zeigt. -->
+     mit eigener Karte. Bild = Foto von Chris: Schrift im Bild wurde in WhatsApp klein und unscharf (Chris, 11.12.2026). -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://danke.chris-heger.de/">
 <meta property="og:title" content="Chris Heger · Versicherungsmakler, Deutsches Maklerforum">
 <meta property="og:description" content="Hier antippen – ganz unverbindlich ansehen">
-<meta property="og:image" content="https://danke.chris-heger.de/bilder/knopf-ansehen.jpg">
+<meta property="og:image" content="https://danke.chris-heger.de/bilder/chris.jpg">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="480">
+<meta property="og:image:height" content="480">
 <meta name="theme-color" content="#a2c617">
 <style>
 :root{--gruen:#a2c617;--gruen-dunkel:#5a7310;--grau:#3d4236;--grau-text:#5b6152;--hell:#f3f6ee;--karte:#fff;--rand:#e1e6d6}
@@ -50,6 +50,17 @@ p{margin:0 0 22px}
 .k-rand{background:#fff;color:var(--grau);border:1px solid #cfd6c2}
 .textlink{display:block;width:100%;background:none;border:0;padding:14px 10px;font:inherit;font-size:15px;color:var(--gruen-dunkel);text-decoration:underline;cursor:pointer;text-align:center}
 .schritte{list-style:none;padding:0;margin:4px 0 18px;counter-reset:s}
+/* Auftrag „3 bis 5 Freunde“ – groß und gleich oben, mit Kreisen zum Abhaken (Chris, 11.12.2026: ging unter) */
+.auftrag{border:2px solid var(--gruen);background:#fbfdf4;text-align:center;padding:22px 18px}
+.auftrag h2{font-size:23px;line-height:1.25;font-weight:800;margin:0 0 16px;color:var(--grau)}
+.auftrag h2 strong{white-space:nowrap;background:linear-gradient(transparent 58%,#dcee9c 58%);padding:0 2px}
+.freunde{display:flex;justify-content:center;gap:10px;margin:0 0 10px}
+.freunde span{width:46px;height:46px;border-radius:50%;border:2px solid var(--gruen);background:#fff;color:#b3bca4;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;transition:background .3s,color .3s}
+.freunde span.extra{border-style:dashed}
+.freunde span.ok{background:var(--gruen);color:#1f2419;border-style:solid}
+.freunde svg{width:24px;height:24px}
+.stand{font-size:15px;line-height:1.4;color:var(--grau-text);margin:0 0 16px;min-height:2.8em}
+.auftrag .knopf{margin:0;font-size:18px;padding:16px}
 /* Gutschein als Bild (Original-Motiv von Chris, 11.12.2026) */
 .gutschein{width:min(260px,82%);margin:2px auto 26px;padding:14px 14px 12px;text-align:center}
 .gutschein img{display:block;width:100%;height:auto;margin:0 auto 8px}
@@ -303,26 +314,44 @@ function seite2(d) {
     if (d.t === "garantie" && E.freigabe.garantie) satz = satz.replace(/ Lass deine/, " Für Neukunden gibt es sogar eine Ersparnisgarantie. Lass deine");
     return `${satz} ${link}`;
   };
+  // Kreise zum Abhaken: jedes Öffnen von WhatsApp hakt einen ab (nur auf dieser Seite, es wird nichts gespeichert)
+  const person = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.5-4.6 4-7.2 8.2-7.2s7.7 2.6 8.2 7.2z"/></svg>';
+  const kreise = [1, 2, 3, 4, 5].map((i) => { const k = el("span", { class: i > 3 ? "extra" : "" }); k.innerHTML = person; return k; });
+  const stand = el("p", { class: "stand", text: sd("Für jeden, der danach einen ersten Termin bei mir hat, bekommen Sie einen Wunschgutschein über 30\u00a0€.",
+    "Für jeden, der danach einen ersten Termin bei mir hat, bekommst du einen Wunschgutschein über 30\u00a0€.") });
+  let geschickt = 0;
+  const abhaken = () => {
+    geschickt += 1;
+    kreise.slice(0, Math.min(geschickt, 5)).forEach((k) => { k.className = "ok"; k.textContent = "✓"; });
+    stand.textContent = geschickt >= 5 ? "5 von 5 – vielen Dank!\u00a0💚"
+      : geschickt >= 3 ? `${geschickt} von 5 geschickt – klasse! ${sd("Fällt Ihnen noch jemand ein?", "Fällt dir noch jemand ein?")}`
+        : `${geschickt} von 5 geschickt – super! ${sd("Wem schicken Sie ihn noch?", "Wem schickst du ihn noch?")}`;
+  };
   const teilen = knopf("k-wa", "wa", "Per WhatsApp empfehlen", {
     href: "#", target: "_blank", rel: "noopener",
-    onclick: (ev) => { ev.currentTarget.href = waTeilen(nachricht()); },
+    onclick: (ev) => { ev.currentTarget.href = waTeilen(nachricht()); abhaken(); },
   });
   zeige(
     el("p", { class: "marke", text: "🎁 Jetzt weiterempfehlen" }),
     el("h1", { text: mitBetrag ? "Freunde lassen Freunde nicht zu viel zahlen.\u00a0😉" : (th.frage ? `${th.frage}\u00a0${EMOJI[d.t] || "😊"}` : sd("Wem gönnen Sie das auch?\u00a0😊", "Wem gönnst du das auch?\u00a0😊")) }),
     mitBetrag && el("div", { class: "karte betrag" }, el("strong", { text: betragText(th, d.b) }), el("span", { text: `mehr in ${sd("Ihrer", "deiner")} Haushaltskasse\u00a0💰` })),
+    el("div", { class: "karte auftrag" },
+      el("h2", {}, sd("Schicken Sie Ihren Link an ", "Schick deinen Link an "), el("strong", { text: d.t === "verein" ? "3 bis 5 Vereinsfreunde" : "3 bis 5 Freunde" })),
+      el("div", { class: "freunde" }, kreise),
+      stand,
+      teilen),
+    el("div", { class: "karte" },
+      el("div", { class: "feld" }, el("label", { for: "name", text: sd("Ihr Name in der Nachricht", "Dein Name in der Nachricht") }), name),
+      mitBetrag && el("label", { class: "schalter" }, el("span", { text: `Die ${euro(d.b)} in der Nachricht nennen` }), mit)),
+    el("p", { class: "kicker", text: "So geht's" }),
     el("ol", { class: "schritte" },
-      el("li", { text: sd("📲 Schicken Sie Ihren persönlichen Link gerne per WhatsApp an 3 bis 5 Freunde oder Verwandte.", "📲 Schick deinen persönlichen Link gerne per WhatsApp an 3 bis 5 Freunde oder Verwandte.") }),
+      el("li", { text: sd("📲 Sie schicken Freunden oder Verwandten Ihren persönlichen Link per WhatsApp.", "📲 Du schickst Freunden oder Verwandten deinen persönlichen Link per WhatsApp.") }),
       el("li", { text: sd("💬 Ihr Kontakt meldet sich bei mir, ganz unverbindlich.", "💬 Dein Kontakt meldet sich bei mir, ganz unverbindlich.") }),
       el("li", { text: `🎁 Nach seinem ersten Termin bei mir ${sd("bekommen Sie", "bekommst du")} als Dankeschön einen Wunschgutschein über 30 € – einlösbar in über 500 Shops.` })),
     // Gutschein als Bild, damit das Dankeschön greifbar wird (Chris, 11.12.2026)
     el("figure", { class: "karte gutschein" },
       el("img", { src: "bilder/gutschein.webp", alt: "Wunschgutschein – einlösbar in über 500 Shops", width: "368", height: "523" }),
       el("figcaption", { text: `${sd("Ihr", "Dein")} Dankeschön: Wunschgutschein über 30\u00a0€` })),
-    el("div", { class: "karte" },
-      el("div", { class: "feld" }, el("label", { for: "name", text: sd("Ihr Name in der Nachricht", "Dein Name in der Nachricht") }), name),
-      mitBetrag && el("label", { class: "schalter" }, el("span", { text: `Die ${euro(d.b)} in der Nachricht nennen` }), mit)),
-    teilen,
     el("p", { class: "klein", text: sd("Den Text können Sie in WhatsApp vor dem Senden noch ändern. Der Gutschein gilt je empfohlener Person, die noch nicht Kunde bei mir ist. Er ist ein Dankeschön für Ihre Empfehlung – nicht für eine Bewertung.",
       "Den Text kannst du in WhatsApp vor dem Senden noch ändern. Der Gutschein gilt je empfohlener Person, die noch nicht Kunde bei mir ist. Er ist ein Dankeschön für deine Empfehlung – nicht für eine Bewertung.") }),
     E.googleLink && el("a", { class: "textlink", href: E.googleLink, target: "_blank", rel: "noopener", text: "Noch nicht bei Google bewertet? Hier geht’s hin." }),
