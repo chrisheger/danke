@@ -22,15 +22,17 @@
 html,body{margin:0}
 body{background:var(--hell);color:var(--grau);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
 body::before{content:"";display:block;height:6px;background:var(--gruen)}
-.seite{max-width:480px;margin:0 auto;padding:24px 22px 40px}
+.seite{max-width:480px;margin:0 auto;padding:24px 22px 40px;padding-top:max(24px,calc(env(safe-area-inset-top) + 14px))}
 .kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none}
-.logo svg{width:38px;height:38px;flex:none}
-.logo b{display:block;font-size:15px;line-height:1.05;letter-spacing:.02em;color:#4a4a4a;font-weight:800}
-.logo b+b{color:#8fb012}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{display:block;font-size:16px;line-height:1.05;letter-spacing:.02em;color:#3d3d3d;font-weight:800}
+.logo b+b{color:#7a9612}
 .foto{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .foto.gross{width:150px;height:150px;display:block;margin:4px auto 28px}
 .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gruen-dunkel);font-weight:700;margin:0 0 12px}
+/* Gutschein oben als kleines Label – soll nicht wie ein Knopf aussehen (Chris, 12.12.2026) */
+.label{display:inline-block;background:#eaf3cc;color:var(--gruen-dunkel);font-weight:700;font-size:15px;line-height:1.35;border-radius:6px;padding:5px 11px;margin:0 0 16px}
 .marke{display:inline-block;background:var(--gruen);color:#1f2419;font-weight:800;font-size:19px;letter-spacing:.02em;border-radius:999px;padding:9px 22px;margin:0 0 18px}
 .dank{font-size:20px;line-height:1.3;font-weight:700;color:var(--gruen-dunkel);margin:0 0 14px}
 h1{font-size:28px;line-height:1.2;margin:0 0 20px;font-weight:800;letter-spacing:-.01em;color:var(--grau)}
@@ -48,6 +50,8 @@ p{margin:0 0 22px}
 .k-gruen{background:var(--gruen);color:#1f2419}
 .k-wa{background:#1f8f4e;color:#fff}
 .k-rand{background:#fff;color:var(--grau);border:1px solid #cfd6c2}
+/* zweiter Knopf „Freunden empfehlen“: grüner Rahmen, durchsichtig, gleich breit wie „Bei Google bewerten“ (Chris, 12.12.2026) */
+.k-linie{background:transparent;color:var(--grau);border:2px solid var(--gruen);padding:13px 16px}
 .textlink{display:block;width:100%;background:none;border:0;padding:14px 10px;font:inherit;font-size:15px;color:var(--gruen-dunkel);text-decoration:underline;cursor:pointer;text-align:center}
 .schritte{list-style:none;padding:0;margin:4px 0 18px;counter-reset:s}
 /* Auftrag „3 bis 5 Freunde“ – groß und gleich oben, mit Kreisen zum Abhaken (Chris, 11.12.2026: ging unter) */
@@ -57,6 +61,7 @@ p{margin:0 0 22px}
 .freunde{display:flex;justify-content:center;gap:10px;margin:0 0 10px}
 .freunde span{width:46px;height:46px;border-radius:50%;border:2px solid var(--gruen);background:#fff;color:#b3bca4;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;transition:background .3s,color .3s}
 .freunde span.extra{border-style:dashed}
+.ziel{font-size:13px;color:var(--grau-text);margin:0 0 8px}
 .freunde span.ok{background:var(--gruen);color:#1f2419;border-style:solid}
 .freunde svg{width:24px;height:24px}
 .stand{font-size:15px;line-height:1.4;color:var(--grau-text);margin:0 0 16px;min-height:2.8em}
@@ -65,6 +70,7 @@ p{margin:0 0 22px}
 .gutschein{width:min(260px,82%);margin:2px auto 26px;padding:14px 14px 12px;text-align:center}
 .gutschein img{display:block;width:100%;height:auto;margin:0 auto 8px}
 .gutschein figcaption{font-size:15px;font-weight:700;line-height:1.35;color:var(--grau)}
+.gutschein .klein{margin:6px 0 0;font-size:12.5px}
 .schritte li{position:relative;padding:0 0 18px 42px;counter-increment:s;font-size:16px}
 .schritte li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:var(--gruen);color:#1f2419;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
 .feld label{display:block;font-size:14px;color:var(--grau-text);margin:0 0 4px}
@@ -131,20 +137,20 @@ const EINSTELLUNGEN = {
 // kopf: Überschrift für den Freund ohne Betrag · bei: Satzteil für „hat … 420 € im Jahr gespart“
 const THEMEN = {
   allg: { spar: true, name: "Haushaltskosten-Check", frage: "Wer sollte seine Haushaltskosten auch mal checken lassen?", betrag: true, jahr: true, bei: "bei den Haushaltskosten",
-    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b}.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
-    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b}.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine Versicherungen doch auch mal checken:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine Versicherungen doch auch mal checken:",
     kopf: "Lassen Sie Ihre Haushaltskosten kostenlos checken." },
   kfz: { spar: true, name: "Kfz-Versicherung", frage: "Wer sollte seine Autoversicherung auch mal checken lassen?", betrag: true, jahr: true, bei: "bei der Autoversicherung",
-    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b} bei der Autoversicherung.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
-    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Autoversicherung durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b} bei der Autoversicherung.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine Versicherungen doch auch mal checken:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Autoversicherung durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine Versicherungen doch auch mal checken:",
     kopf: "Lassen Sie Ihre Autoversicherung kostenlos prüfen." },
   haus: { spar: true, name: "Haus und Wohnung", frage: "Wer sollte sein Zuhause auch mal checken lassen?", betrag: true, jahr: true, bei: "bei den Kosten rund ums Haus",
-    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b} rund ums Haus.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
-    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Kosten rund ums Haus durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich spare jetzt {b} rund ums Haus.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine Versicherungen doch auch mal checken:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Kosten rund ums Haus durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine Versicherungen doch auch mal checken:",
     kopf: "Lassen Sie Ihre Kosten rund ums Haus kostenlos checken." },
   garantie: { spar: true, name: "Ersparnisgarantie", frage: "Wer sollte seine Haushaltskosten auch mal checken lassen?", betrag: true, jahr: true, bei: "bei den Haushaltskosten",
-    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich zahle jetzt {b} weniger.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
-    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine doch auch mal checken:",
+    mit: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – ich zahle jetzt {b} weniger.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine Versicherungen doch auch mal checken:",
+    ohne: "Hi! Chris Heger vom Deutschen Maklerforum hat meine Haushaltskosten durchgecheckt – kann ich dir nur empfehlen.\n\nEr hat über 300 Produktpartner zur Auswahl und schaut, wo man zu viel zahlt – kostenlos und ganz unverbindlich. Man kann ihm einfach per WhatsApp schreiben. Lass deine Versicherungen doch auch mal checken:",
     kopf: "Lassen Sie Ihre Haushaltskosten kostenlos checken." },
   // Gewerbe: hier ruhig „Versicherungskosten“ – Firmen gehen damit anders um (Chris, 11.12.2026)
   gewerbe: { spar: true, name: "Gewerbe", frage: "Wer hat auch eine eigene Firma?", betrag: true, jahr: true, bei: "bei den betrieblichen Versicherungskosten",
@@ -272,8 +278,7 @@ function fuss() {
     el("a", { href: E.impressum, target: "_blank", rel: "noopener", text: "Impressum" }), " · ",
     el("a", { href: E.datenschutz, target: "_blank", rel: "noopener", text: "Datenschutz" }),
     el("p", { text: "Chris Heger · Versicherungsmakler beim Deutschen Maklerforum, frei in der Produktauswahl. " +
-      `Diese Seite speichert keine Daten. ${sd("Ihre", "Deine")} Angaben stehen nur im Link und werden nicht an den Server geschickt; ` +
-      "der Seitenanbieter (GitHub) verarbeitet beim Aufruf technisch nötige Zugriffsdaten wie die IP-Adresse." }));
+      `Diese Seite speichert keine Daten. ${sd("Ihre", "Deine")} Angaben stehen nur im Link. Mehr unter Datenschutz.` }));
 }
 function zeige(...teile) {
   app.replaceChildren(kopf(), ...teile.filter(Boolean), fuss());   // leere Teile (z. B. ohne Betrag) weglassen
@@ -298,10 +303,10 @@ function seite1(d) {
       ? [el("p", { class: "dank", text: dank }),
          el("h1", { text: `Wir konnten ${sd(kosten, duForm(kosten))} um ${betragText(THEMEN[d.t], d.b)} senken!\u00a0🎉` })]
       : [el("h1", { text: dank })]),
-    el("p", { text: sd("Erzählen Sie bei Google in zwei, drei Sätzen, wie Sie unseren Termin erlebt haben\u00a0✍️ Damit helfen Sie anderen, die gerade jemanden suchen, dem sie vertrauen können.\u00a0🤝",
-      "Erzähl bei Google in zwei, drei Sätzen, wie du unseren Termin erlebt hast\u00a0✍️ Damit hilfst du anderen, die gerade jemanden suchen, dem sie vertrauen können.\u00a0🤝") }),
+    el("p", { text: sd("Erzählen Sie bei Google in zwei, drei Sätzen, wie Sie unseren Termin erlebt haben. Damit helfen Sie anderen, die gerade jemanden suchen, dem sie vertrauen können.",
+      "Erzähl bei Google in zwei, drei Sätzen, wie du unseren Termin erlebt hast. Damit hilfst du anderen, die gerade jemanden suchen, dem sie vertrauen können.") }),
     googleKnopf,
-    el("button", { class: "textlink", onclick: () => seite2(d), text: "Gleich weiterempfehlen\u00a0👉" }),
+    el("button", { class: "knopf k-linie", type: "button", onclick: () => seite2(d), text: "Freunden empfehlen" }),
   );
 }
 
@@ -339,12 +344,13 @@ function seite2(d) {
     onclick: (ev) => { ev.currentTarget.href = waTeilen(nachricht()); abhaken(); },
   });
   zeige(
-    el("p", { class: "marke", text: "🎁 Jetzt weiterempfehlen" }),
+    el("p", { class: "label", text: `🎁 30\u00a0€ Gutschein für ${sd("Sie", "dich")} – für jede Empfehlung mit Termin` }),
     el("h1", { text: mitBetrag ? "Freunde lassen Freunde nicht zu viel zahlen.\u00a0😉" : (th.frage ? `${th.frage}\u00a0${EMOJI[d.t] || "😊"}` : sd("Wem gönnen Sie das auch?\u00a0😊", "Wem gönnst du das auch?\u00a0😊")) }),
     mitBetrag && el("div", { class: "karte betrag" }, el("strong", { text: betragText(th, d.b) }), el("span", { text: `mehr in ${sd("Ihrer", "deiner")} Haushaltskasse\u00a0💰` })),
     el("div", { class: "karte auftrag" },
       el("h2", {}, sd("Schicken Sie Ihren Link an ", "Schick deinen Link an "), el("strong", { text: d.t === "verein" ? "3 bis 5 Vereinsfreunde" : "3 bis 5 Freunde" })),
       el("div", { class: "freunde" }, kreise),
+      el("p", { class: "ziel", text: "Ziel: 3\u00a0✓ · gestrichelt = gern noch mehr" }),
       stand,
       teilen),
     el("div", { class: "karte" },
@@ -352,15 +358,18 @@ function seite2(d) {
       mitBetrag && el("label", { class: "schalter" }, el("span", { text: `Die ${euro(d.b)} in der Nachricht nennen` }), mit)),
     el("p", { class: "kicker", text: "So geht's" }),
     el("ol", { class: "schritte" },
-      el("li", { text: sd("📲 Sie schicken Freunden oder Verwandten Ihren persönlichen Link per WhatsApp.", "📲 Du schickst Freunden oder Verwandten deinen persönlichen Link per WhatsApp.") }),
-      el("li", { text: sd("💬 Ihr Kontakt meldet sich bei mir, ganz unverbindlich.", "💬 Dein Kontakt meldet sich bei mir, ganz unverbindlich.") }),
-      el("li", { text: `🎁 Nach seinem ersten Termin bei mir ${sd("bekommen Sie", "bekommst du")} als Dankeschön einen Wunschgutschein über 30 € – einlösbar in über 500 Shops.` })),
+      el("li", { text: sd("Sie schicken Freunden oder Verwandten Ihren persönlichen Link per WhatsApp.", "Du schickst Freunden oder Verwandten deinen persönlichen Link per WhatsApp.") }),
+      el("li", { text: sd("Ihr Kontakt meldet sich bei mir, ganz unverbindlich.", "Dein Kontakt meldet sich bei mir, ganz unverbindlich.") }),
+      el("li", { text: `Nach seinem ersten Termin bei mir ${sd("bekommen Sie", "bekommst du")} als Dankeschön einen Wunschgutschein über 30 € – einlösbar in über 500 Shops. ` +
+        `Ich melde mich bei ${sd("Ihnen", "dir")}, sobald der Termin stattgefunden hat.` })),
     // Gutschein als Bild, damit das Dankeschön greifbar wird (Chris, 11.12.2026)
     el("figure", { class: "karte gutschein" },
       el("img", { src: "bilder/gutschein.webp", alt: "Wunschgutschein – einlösbar in über 500 Shops", width: "368", height: "523" }),
-      el("figcaption", { text: `${sd("Ihr", "Dein")} Dankeschön: Wunschgutschein über 30\u00a0€` })),
-    el("p", { class: "klein", text: sd("Den Text können Sie in WhatsApp vor dem Senden noch ändern. Der Gutschein gilt je empfohlener Person, die noch nicht Kunde bei mir ist. Er ist ein Dankeschön für Ihre Empfehlung – nicht für eine Bewertung.",
-      "Den Text kannst du in WhatsApp vor dem Senden noch ändern. Der Gutschein gilt je empfohlener Person, die noch nicht Kunde bei mir ist. Er ist ein Dankeschön für deine Empfehlung – nicht für eine Bewertung.") }),
+      el("figcaption", { text: `${sd("Ihr", "Dein")} Dankeschön: Wunschgutschein über 30\u00a0€` }),
+      el("p", { class: "klein", text: "Pro neuem Kontakt nach dem ersten Termin. Keine Barauszahlung." })),
+    // gekürzt (Chris, 12.12.2026): „nur neue Kontakte“ steht schon klein unter dem Gutschein
+    el("p", { class: "klein", text: sd("Den Text können Sie in WhatsApp vor dem Senden noch ändern. Der Gutschein ist ein Dankeschön für Ihre Empfehlung – nicht für eine Bewertung.",
+      "Den Text kannst du in WhatsApp vor dem Senden noch ändern. Der Gutschein ist ein Dankeschön für deine Empfehlung – nicht für eine Bewertung.") }),
     E.googleLink && el("a", { class: "textlink", href: E.googleLink, target: "_blank", rel: "noopener", text: "Noch nicht bei Google bewertet? Hier geht’s hin." }),
   );
 }
